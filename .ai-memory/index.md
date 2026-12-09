@@ -26,6 +26,9 @@ clients, plusieurs environnements), avec un dashboard agrégé et une bascule in
 | `errors.md` | Erreurs déjà rencontrées et leur solution |
 | `sources.md` | D'où viennent les infos (context7, searxng, OpenAPI) et ce qui reste à vérifier |
 
+Point d'entrée des agents de codage : **`AGENTS.md`** à la racine (source unique, importée par
+`CLAUDE.md`). Il contient les commandes, les invariants et le workflow de tickets.
+
 ## Règles du projet
 
 1. **Une seule source de vérité pour l'API** : `openapi.json` à la racine. Toute route ajoutée au
@@ -45,6 +48,20 @@ clients, plusieurs environnements), avec un dashboard agrégé et une bascule in
 8. **Actions destructives** (delete, redeploy, rebuild, clean*, prune, stop en masse) :
    confirmation explicite obligatoire (et saisie du label si l'instance est `isProd`), et jamais de
    bouton destructif en un clic sur mobile.
+
+## Suivi des tâches — Kaneo
+
+Le board Kaneo suit l'avancement ; `docs/` reste la référence technique.
+
+- Serveur MCP : `kaneo` — workspace `GAiYlKA3Nr2yEh3Ea40IY0f0tvK4rjQ0`
+- Projet : `p2nknb2o116nrmyapananv4g` (clé `DA`, « Dokploy App »)
+- Colonnes : `to-do` → `in-progress` → `in-review` → `done` ; priorités
+  `no-priority|low|medium|high|urgent`
+- Structure : un parent par jalon (`J0`…`J7`) + `Outillage`, une sous-tâche par livrable (`J2.3 — …`)
+- Une sous-tâche est une tâche séparée, liée au parent par
+  `kaneo_create_task_relation { sourceTaskId: parent, targetTaskId: enfant, relationType: "subtask" }`
+- Ne pas dépasser **5 appels MCP Kaneo en parallèle** (`fetch failed` au-delà) ; les créations
+  parallèles désordonnent `position`, corrigeable avec `kaneo_update_task { position }`.
 
 ## Erreurs fréquentes (voir `errors.md` et `gotchas.md`)
 
